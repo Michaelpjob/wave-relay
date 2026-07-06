@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="The Wave Relay: AI&#39;s Six Constraint Waves, 2012-2033">
+<meta property="og:description" content="Six waves of AI bottlenecks: compute, memory, chip supply, data, power, and now capital. Dated events, sourced claims, and the anatomy of the power wave.">
+<meta name="twitter:card" content="summary">
+<title>The Wave Relay: AI's Six Constraint Waves, 2012–2033</title>
+<style>
+  :root{
+    /* Data Journal: paper-white ground, full data palette deepened for light */
+    --bg:#FBFBFC; --panel:#F3F5F7; --panel2:#FFFFFF; --line:#E3E7EC; --line2:#C9D0DA;
+    --ink:#1B2530; --muted:#4E5A70; --faint:#6B7689;
+    --sw:#0B8A6E; --arch:#8A6D1C; --si:#B4551B; --cap:#BE3F38; --pw:#A11F35; --pw-text:#A11F35; --ghost:#5D6C88;
+    --sans:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:"Cascadia Code",Consolas,ui-monospace,"SF Mono",Menlo,monospace;
+  }
+  html{background:var(--bg);}
+  body{background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; margin:0;}
+  .wrap{max-width:1220px; margin:0 auto; padding:0 24px;}
+  a{color:var(--sw); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible{outline:2px solid var(--sw); outline-offset:2px; border-radius:2px;}
+  ::selection{background:rgba(11,138,110,.16);}
+
+  header{padding:50px 0 26px;}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted);}
+  h1{font-size:clamp(30px,4.4vw,46px); line-height:1.06; letter-spacing:-.02em; margin:12px 0 14px; text-wrap:balance; font-weight:750;}
+  .lede{font-size:16.5px; color:var(--muted); max-width:860px; margin:0 0 14px;}
+  .lede strong{color:var(--ink); font-weight:600;}
+  .lede .num{font-family:var(--mono); color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums;}
+
+  figure{margin:26px 0 0;}
+  .legend{display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; margin:0 0 10px; font-family:var(--mono); font-size:10.5px; color:var(--faint); letter-spacing:.04em;}
+  .legend .li{display:flex; align-items:center; gap:7px;}
+  .legend svg{flex:none;}
+  .legend .scrollhint{display:none; color:var(--ink);}
+  @media(max-width:1060px){.legend .scrollhint{display:flex;}}
+  .evtindex{margin-top:10px; border:1px solid var(--line); border-radius:8px; background:var(--panel2);}
+  .evtindex summary{cursor:pointer; padding:11px 16px; font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--muted);}
+  .evtindex summary:hover{color:var(--ink);}
+  .evtindex summary:focus-visible{outline:2px solid var(--sw); outline-offset:-2px; border-radius:8px;}
+  .evtindex ol{list-style:none; margin:0; padding:4px 16px 12px;}
+  .evtindex li{display:flex; gap:10px; padding:6px 0; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.45; align-items:baseline;}
+  .evtindex .ed{font-family:var(--mono); font-size:10.5px; color:var(--ink); white-space:nowrap; flex:none; min-width:96px;}
+  .evtindex .wdot{width:8px; height:8px; border-radius:50%; flex:none; position:relative; top:1px;}
+  .board{background:var(--panel2); border:1px solid var(--line); border-radius:10px; overflow-x:auto;}
+  .board svg{display:block; min-width:1000px; width:100%; height:auto;}
+  figcaption{font-size:12.5px; color:var(--faint); margin-top:10px; max-width:980px; line-height:1.5;}
+
+  section{padding:40px 0 6px; margin-top:36px; border-top:1px solid var(--line);}
+  h2{font-size:clamp(21px,2.8vw,29px); letter-spacing:-.015em; margin:0 0 6px; text-wrap:balance; font-weight:700;}
+  .sub{color:var(--muted); font-size:14.5px; max-width:840px; margin:0 0 22px;}
+  .sub strong{color:var(--ink); font-weight:600;}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr)); gap:12px;}
+  .card{background:var(--panel2); border:1px solid var(--line); border-top:3px solid var(--line2); border-radius:8px; padding:16px 18px;}
+  .card h3{margin:0 0 2px; font-size:15px; font-weight:700; font-family:var(--mono); letter-spacing:.08em;}
+  .card .yrs{font-family:var(--mono); font-size:10.5px; color:var(--faint); margin-bottom:12px;}
+  .card .row{margin-bottom:9px; font-size:13px; color:var(--muted); line-height:1.5;}
+  .card .k{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); display:block; margin-bottom:1px;}
+  .card .row b{color:var(--ink); font-weight:600;}
+  .card .lagchip{display:inline-block; font-family:var(--mono); font-size:10.5px; padding:2px 9px; border-radius:99px; border:1px solid var(--line2); color:var(--ink);}
+
+  .phases{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:12px;}
+  .phase{background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:16px 18px;}
+  .phase h3{margin:0 0 3px; font-size:14px; font-weight:700; font-family:var(--mono); letter-spacing:.1em; color:var(--pw-text);}
+  .phase .ph-sub{font-size:11px; color:var(--faint); font-family:var(--mono); margin-bottom:10px;}
+  .phase ul{list-style:none; margin:0; padding:0;}
+  .phase li{padding:6px 0; border-bottom:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.45; display:flex; gap:9px;}
+  .phase li:last-child{border-bottom:0;}
+  .phase li b{color:var(--ink); font-weight:600;}
+  .phase .d{font-family:var(--mono); font-size:10px; color:var(--pw-text); white-space:nowrap; flex:none; min-width:52px; padding-top:2px;}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+
+  .duo{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:860px){.duo{grid-template-columns:1fr;}}
+  .evid{background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:16px 18px;}
+  .evid h3{margin:0 0 10px; font-size:14.5px; font-weight:700;}
+  .evid ul{list-style:none; margin:0; padding:0;}
+  .evid li{padding:6px 0; border-bottom:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.45;}
+  .evid li:last-child{border-bottom:0;}
+  .evid li b{color:var(--ink); font-weight:600;}
+  .verdict{margin-top:12px; background:rgba(93,108,136,.07); border:1px solid var(--line2); border-radius:6px; padding:14px 18px; font-size:13.5px; color:var(--muted);}
+  .verdict strong{color:var(--ink);}
+  .wild{margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:10px;}
+  .wcard{background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:11px 14px; font-size:12px; color:var(--muted); line-height:1.45;}
+  .wcard b{color:var(--ink); font-weight:600; display:block; margin-bottom:2px; font-size:12.5px;}
+
+  footer{margin-top:54px; padding:22px 0 46px; border-top:1px solid var(--line); font-size:12px; color:var(--faint);}
+  footer .srcs{columns:3; column-gap:34px;}
+  @media(max-width:900px){footer .srcs{columns:2;}}
+  @media(max-width:640px){footer .srcs{columns:1;}}
+  footer p{margin:0 0 6px; break-inside:avoid;}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">The Wave Relay · AI's constraint waves, 2012–2033 · compiled 2026-07-06</div>
+  <h1>AI has cleared five bottlenecks since 2012,<br>each fix costlier than the last. The sixth is capital.</h1>
+  <p class="lede">Each wave on this chart is one constraint getting solved: compute, then memory, then chip supply, then data, now power. Where the fixes come from has changed. The early constraints broke in <strong>software</strong>, in months. The current one needs <strong>gas turbines and nuclear restarts</strong>, which take half a decade. The one after that depends on credit markets, which move on their own timetable.</p>
+  <p class="lede">For scale: Goldman now projects <span class="num">$7.6T</span> of AI infrastructure spend through 2031. GE Vernova's turbine backlog passed <span class="num">110 GW</span> and is sold out through 2029. Hyperscalers issued <span class="num">$159B</span> of bonds in the first five months of 2026, more than the prior five years combined. And tokens served grew roughly <span class="num">68×</span> in fifteen months, so the demand side is not what anyone is worried about.</p>
+</header>
+
+<figure>
+  <div class="legend">
+    <span class="li"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="#6B7689" stroke="#FBFBFC" stroke-width="2"/></svg>dated event: hover, or use the index below</span>
+    <span class="li scrollhint">↔ the diagram scrolls sideways</span>
+    <span class="li"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="#6B7689" stroke-width="1.6"/></svg>projected event</span>
+    <span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#6B7689" stroke-width="2" stroke-dasharray="5 4"/></svg>projected wave</span>
+    <span class="li"><svg width="26" height="10" aria-hidden="true"><line x1="1" y1="5" x2="25" y2="5" stroke="#1B2530" stroke-width="1.2" stroke-dasharray="2 5"/></svg>the compounding envelope</span>
+    <span class="li">1–6 match the cards below</span>
+  </div>
+  <div class="board"><svg id="waves" role="img" aria-label="Six cascading constraint waves, 2012 to 2033. Every dated event on the chart is listed in the event index that follows."></svg></div>
+  <details class="evtindex">
+    <summary>EVENT INDEX: every dot on the diagram, in order</summary>
+    <ol>
+      <li><span class="ed">Sep 2012</span><span class="wdot" style="background:var(--si)"></span><span><span class="sr">Wave 1, compute: </span>AlexNet wins ImageNet by 10.9 points on two consumer GTX 580s; deep learning moves to GPUs for good.</span></li>
+      <li><span class="ed">Aug 2016</span><span class="wdot" style="background:var(--si)"></span><span><span class="sr">Wave 1, compute: </span>Jensen Huang hand-delivers the first DGX-1 to OpenAI; AI supercomputers become a product category.</span></li>
+      <li><span class="ed">May 2017</span><span class="wdot" style="background:var(--si)"></span><span><span class="sr">Wave 1, compute: </span>Volta V100 ships Tensor Cores, dedicated matrix hardware: 120 TFLOPS FP16 vs 15 FP32.</span></li>
+      <li><span class="ed">Sep–Oct 2019</span><span class="wdot" style="background:var(--sw)"></span><span><span class="sr">Wave 2, memory and scale: </span>ZeRO and Megatron shard models across GPUs; the single-chip memory ceiling breaks.</span></li>
+      <li><span class="ed">May 2022</span><span class="wdot" style="background:var(--sw)"></span><span><span class="sr">Wave 2, memory and scale: </span>FlashAttention makes attention IO-aware: 2–4× faster on 5–20% of the memory. Context windows start climbing.</span></li>
+      <li><span class="ed">Nov 30, 2022</span><span class="wdot" style="background:var(--cap)"></span><span><span class="sr">Wave 3, chip supply: </span>ChatGPT reaches 1M users in 5 days and ~100M in two months. Demand immediately outruns chip supply.</span></li>
+      <li><span class="ed">May 30, 2023</span><span class="wdot" style="background:var(--cap)"></span><span><span class="sr">Wave 3, chip supply: </span>NVIDIA joins the $1T club mid-shortage; H100 lead times run 36–52 weeks. The bottleneck is CoWoS (the advanced chip-packaging step) plus HBM.</span></li>
+      <li><span class="ed">Sep 12, 2024</span><span class="wdot" style="background:var(--arch)"></span><span><span class="sr">Wave 4, data: </span>o1-preview opens the test-time-compute era: models improve by spending more compute at inference.</span></li>
+      <li><span class="ed">Sep 20, 2024</span><span class="wdot" style="background:var(--pw)"></span><span><span class="sr">Wave 5, power: </span>Microsoft signs 20 years of Three Mile Island (835 MW), the first clear sign that power would bind next.</span></li>
+      <li><span class="ed">Jan 20–27, 2025</span><span class="wdot" style="background:var(--arch)"></span><span><span class="sr">Wave 4, data: </span>DeepSeek-R1 lands; NVIDIA sheds $589B in a day, the largest single-company loss ever, and capex guidance keeps rising.</span></li>
+      <li><span class="ed">2025–26</span><span class="wdot" style="background:var(--pw)"></span><span><span class="sr">Wave 5, power: </span>GE Vernova's backlog passes 110 GW, sold out through 2029; PJM capacity prices hit the regulator's cap three auctions running.</span></li>
+      <li><span class="ed">~2030 (proj.)</span><span class="wdot" style="background:var(--pw); opacity:.55"></span><span><span class="sr">Wave 5, power, projected: </span>Projected: DOE-backed AP1000s (Jun 2026, $17.5B), Kairos Hermes 2 ~2030, X-energy early-2030s. Durable firm supply arrives.</span></li>
+    </ol>
+  </details>
+  <figcaption>Wave positions and every dot are real dated events; wave <em>heights</em> are schematic (each era drew more attention and capital than the last). Dashed strokes and open dots are projections. The dotted line through the crests tracks the combined effect: the price of constant-quality intelligence fell ÷1,000 (2021→24) while annual big-4 capex went ×9 (2019→26).</figcaption>
+</figure>
+
+<section>
+  <h2>What bound, what fixed it, and what each fix spawned</h2>
+  <p class="sub">The same thing happened six times: <strong>the fix for one constraint created the demand that broke the next layer.</strong> The cards below follow one format so you can check the pattern against the record.</p>
+  <div class="cards">
+    <div class="card" style="border-top-color:var(--si)">
+      <h3 style="color:var(--si)">1 · COMPUTE</h3>
+      <div class="yrs">2012 – 2017 · fixed in silicon</div>
+      <div class="row"><span class="k">What bound</span>Training compute. Google's 2012 "cat paper" needed <b>16,000 CPU cores</b>; months later AlexNet got a better result on two $500 gaming GPUs.</div>
+      <div class="row"><span class="k">Fixed by</span>Repurposed gaming silicon (CUDA '07) → P100 + HBM2 ('16) → Tensor Cores ('17): dedicated matrix hardware, ~8× matmul per chip.</div>
+      <div class="row"><span class="k">The tell</span>AlexNet won ImageNet by 10.9 points; five years later NVIDIA was hand-delivering AI supercomputers to OpenAI.</div>
+      <div class="row"><span class="k">Handoff</span>Better silicon meant bigger models, and by 2019 the models no longer fit on one chip. <span class="lagchip">lag ~2.5 yr</span></div>
+    </div>
+    <div class="card" style="border-top-color:var(--sw)">
+      <h3 style="color:var(--sw)">2 · MEMORY &amp; SCALE</h3>
+      <div class="yrs">2019 – 2023 · fixed in software</div>
+      <div class="row"><span class="k">What bound</span>Model + optimizer state maxed a 32GB V100 at ~1.4B params; O(N²) attention capped context at 2K tokens.</div>
+      <div class="row"><span class="k">Fixed by</span>ZeRO/Megatron sharding ('19), mixed precision, Chinchilla's compute-allocation correction ('22, a ~4× knowledge fix), FlashAttention ('22), vLLM ('23).</div>
+      <div class="row"><span class="k">The tell</span>In 2020, GPT-3's 175B parameters fit on no single accelerator. Three years later, 128K context was standard.</div>
+      <div class="row"><span class="k">Handoff</span>Then ChatGPT arrived, and demand outran the supply of chips within months. <span class="lagchip">lag ~months</span></div>
+    </div>
+    <div class="card" style="border-top-color:var(--cap)">
+      <h3 style="color:var(--cap)">3 · CHIP SUPPLY</h3>
+      <div class="yrs">2023 – 2025 · fixed in fabs</div>
+      <div class="row"><span class="k">What bound</span>The bottleneck sat in <b>CoWoS packaging</b> (the step that mates GPU and memory) <b>and in HBM</b> (the stacked memory itself), not in wafer supply. H100 lead times reached 36 to 52 weeks, and NVIDIA passed $1T in the middle of the shortage.</div>
+      <div class="row"><span class="k">Fixed by</span>CoWoS capacity ~10× (8K → 120K+ wafers/mo), all three DRAM vendors converting lines to HBM, CoWoS-L for Blackwell.</div>
+      <div class="row"><span class="k">The tell</span>HBM is sold out through 2026, and converting DRAM lines to build it pushed DRAM contract prices up 116% year over year by Q1 2026.</div>
+      <div class="row"><span class="k">Handoff</span>Once chips were available again, pretraining ran into a problem silicon can't address: usable training data. <span class="lagchip">lag ~2.5–3 yr</span></div>
+    </div>
+    <div class="card" style="border-top-color:var(--arch)">
+      <h3 style="color:var(--arch)">4 · DATA</h3>
+      <div class="yrs">2024 – 2025 · fixed in architecture</div>
+      <div class="row"><span class="k">What bound</span>"Peak data" (Sutskever): roughly 500T usable web tokens, which Epoch estimated would be exhausted at frontier scale around 2028.</div>
+      <div class="row"><span class="k">Fixed by</span>Test-time compute (o1, Sep '24), spending inference FLOPs instead of pretraining data, plus RL/synthetic pipelines and MoE/MLA efficiency (DeepSeek).</div>
+      <div class="row"><span class="k">The tell</span>DeepSeek's R1, built on a final training run costing roughly $5.6M, took $589B off NVIDIA's market cap in one day. Capex guidance still went up: cheaper intelligence made buyers want more of it (Jevons' paradox).</div>
+      <div class="row"><span class="k">Handoff</span>Reasoning models multiplied tokens per request roughly 15×, and the scarce input shifted from chips to electricity. <span class="lagchip">lag ~4 mo</span></div>
+    </div>
+    <div class="card" style="border-top-color:var(--pw)">
+      <h3 style="color:var(--pw)">5 · POWER</h3>
+      <div class="yrs">2025 – ~2030 · fixed in concrete &amp; grid (in flight)</div>
+      <div class="row"><span class="k">What bound</span>Grid queues of 3–7 years vs 12–24-month build ambitions; US reliability headroom goes <b>negative ~2027</b> (SemiAnalysis); ERCOT's large-load queue hit ~410 GW (87% datacenters).</div>
+      <div class="row"><span class="k">Being fixed by</span>Behind-the-meter gas (on-site generation that skips the grid queue; 40+ GW by '28), plus 800 VDC / 600 kW racks ('27), nuclear restarts (Palisades imminent, Crane '27, Duane Arnold '29), 10 AP1000s ($17.5B DOE), SMRs ~2030+, geothermal (Fervo, Oct '26).</div>
+      <div class="row"><span class="k">The tell</span>Turbines sold out through 2029–30; PJM capacity prices hit the FERC cap (the regulator's price ceiling) three auctions running ($270 → $329 → $333/MW-day).</div>
+      <div class="row"><span class="k">Handoff</span>All of this gets financed up front, increasingly with debt. Whether that financing holds is the sixth wave. <span class="lagchip">lag 3–6+ yr, slowest clock</span></div>
+    </div>
+    <div class="card" style="border-top-color:var(--ghost)">
+      <h3 style="color:var(--ghost)">6 · CAPITAL <span style="color:var(--faint)">(forming)</span></h3>
+      <div class="yrs">~2027 – 2033 · fixed in balance sheets · projected</div>
+      <div class="row"><span class="k">What binds</span>Whether revenue shows up fast enough to justify the spend: ~$80–100B of AI-native revenue against ~$725B of big-4 capex in 2026 alone. Morgan Stanley expects ~<b>$1.5T of the ~$3T through 2028 to come from credit markets</b>.</div>
+      <div class="row"><span class="k">Early signs ('26)</span>OpenAI resets 2030 spend expectations $1.4T → ~$600B (Feb); BIS + IMF warnings (Jun); 34% of fund managers call AI capex the top systemic risk, double April's reading.</div>
+      <div class="row"><span class="k">The math to watch</span>Revenue doubling (~2×/yr) against depreciation on 3–6-yr-life assets bought at $700B+/yr and carried on 5–6-yr books, despite a ~1-yr chip cadence.</div>
+      <div class="row"><span class="k">Resolution candidates</span>Revenue keeps compounding (Anthropic went from a $9B to a $47B run-rate in about six months) · securitization matures · or the first debt-funded default reprices everything. <span class="lagchip">lag unknown</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The power wave, phase by phase</h2>
+  <p class="sub">Analyst consensus puts <strong>peak binding at 2026–2028</strong>, the bridge carrying load through ~2029, and durable new firm supply from 2030. No major analyst puts full resolution before 2030.</p>
+  <div class="phases">
+    <div class="phase">
+      <h3>BINDING · '24–'26</h3>
+      <div class="ph-sub">the problem shows up in prices and queues</div>
+      <ul>
+        <li><span class="d">Sep '24</span><span><b>TMI PPA</b> (power-purchase agreement): Microsoft buys 20 years of a mothballed nuclear plant (835 MW).</span></li>
+        <li><span class="d">'24–'26</span><span><b>PJM hits the FERC cap three auctions running</b>; $9.3B of the first jump billed to ratepayers; 2028/29 result lands Jul 14 '26, collar-capped at ~$325.</span></li>
+        <li><span class="d">'25–'26</span><span><b>GE Vernova sold out</b>: backlog 83 → 110+ GW; $2.4B of datacenter electrification orders in Q1 '26 alone.</span></li>
+        <li><span class="d">Q1 '26</span><span><b>ERCOT queue ~410 GW</b> of large loads (198 GW applied in Q1 '26 alone), nearly 4× in a year.</span></li>
+        <li><span class="d">by '30</span><span><b>US datacenters ~185 → ~425 TWh</b> (IEA); EPRI: 9–17% of US electricity; frontier training runs need 4–16 GW <em>each</em> (Epoch).</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>BRIDGE · '26–'29</h3>
+      <div class="ph-sub">gas, batteries, and power electronics buy time</div>
+      <ul>
+        <li><span class="d">'26–'28</span><span><b>Behind-the-meter gas: 40+ GW by 2028</b>, powering over half of new datacenters that year (SemiAnalysis); xAI's 41 permitted turbines + a 1.2 GW off-grid plant set the template.</span></li>
+        <li><span class="d">2026</span><span><b>Record 24.3 GW of US grid batteries</b> added; storage deploys in months vs a ~4-year grid queue ("speed-to-power").</span></li>
+        <li><span class="d">2027</span><span><b>800 VDC + 600 kW "Kyber" racks</b>: moving &gt;150% more power through the same copper; 1 MW racks behind them.</span></li>
+        <li><span class="d">'26–'29</span><span><b>Restarts</b>: Palisades in final startup (mid-'26), Crane/TMI on track for '27 (a year early, $1B DOE loan), Duane Arnold → Google, '29.</span></li>
+        <li><span class="d">Oct '26</span><span><b>Fervo Cape Station</b> delivers first 100 MW, the first commercial-scale enhanced geothermal anywhere; 500 MW under construction, 3 GW Google framework.</span></li>
+        <li><span class="d">'26–'29</span><span><b>Meta–Entergy build ~7 GW of gas</b> for the Hyperion campus (2 GW first phase, 5 GW potential).</span></li>
+      </ul>
+    </div>
+    <div class="phase">
+      <h3>NEW FIRM SUPPLY · '29–'33</h3>
+      <div class="ph-sub">what actually ends the shortage, if it gets funded</div>
+      <ul>
+        <li><span class="d">Jun '26</span><span><b>DOE commits $17.5B</b> toward long-lead items for up to <b>10 Westinghouse AP1000s</b>, plus ≥5 GW of uprates at existing reactors.</span></li>
+        <li><span class="d">'30+</span><span><b>SMRs arrive</b>: Kairos Hermes 2 ~2030 (Google/TVA path to 500 MW by '35); Oklo Aurora ~'27–28; Amazon/X-energy early-to-mid '30s (5 GW by '39).</span></li>
+        <li><span class="d">'27–'32</span><span><b>Fusion's first electrons</b>: CFS SPARC net-power attempt Q1 '27; Helion → Microsoft 50 MW targeted 2028 (company claim, widely doubted); Google's 200 MW ARC PPA early '30s.</span></li>
+        <li><span class="d">'26–'27</span><span><b>Orbit experiments</b>: Starcloud-2 (Blackwell in space) Oct '26; Google Suncatcher TPU-satellite prototypes early '27; post-2030 contributors at best.</span></li>
+        <li><span class="d">policy</span><span><b>FERC orders all six RTOs</b> to speed large-load interconnection (Jun '26); NY passes the first statewide datacenter moratorium (awaiting signature); 300+ bills in 30+ states.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Wave six is capital: it decides whether wave five gets built</h2>
+  <p class="sub">Every prior wave was cleared by <strong>spending money</strong>; the open question this time is whether the money keeps coming. Unlike power, there is no construction schedule to point to. Credit markets can change their mind in a quarter, or keep the money flowing for years.</p>
+  <div class="duo">
+    <div class="evid">
+      <h3 style="color:var(--ghost)">Signs it is already binding</h3>
+      <ul>
+        <li><b>OpenAI's reset (Feb '26):</b> 2030 compute-spend expectations cut from ~$1.4T of commitments to ~$600B. This is the first time a major buyer cut its plans for financial rather than technical reasons.</li>
+        <li><b>The official warnings (Jun '26):</b> BIS flags debt-financed AI capex, circular investing, and contagion; IMF notes ~60% of planned datacenters haven't broken ground.</li>
+        <li><b>The debt shift:</b> $159B of hyperscaler bonds in 5 months of '26 (&gt;4× the 2020–24 annual average); Meta–Blue Owl's $27B Hyperion deal is the largest private-credit financing ever; Oracle raising $45–50B.</li>
+        <li><b>The gap:</b> Bain: ~$2T/yr of revenue needed by 2030, ~$800B short; Morgan Stanley: ~$1.5T must come from credit markets.</li>
+        <li><b>Depreciation math:</b> 5–6-yr books vs a ~1-yr chip cadence (Burry's contested $176B claim); Amazon already cut server life 6→5 yrs.</li>
+        <li><b>Circularity:</b> NVIDIA's customer investments ≈ 67% of trailing revenue, vs Lucent's 24% at the 2000 peak.</li>
+      </ul>
+    </div>
+    <div class="evid">
+      <h3 style="color:var(--sw)">The counterweight</h3>
+      <ul>
+        <li><b>Revenue is compounding fast:</b> AI-native startups at ~$80B annualized, +112% in six months (May '26).</li>
+        <li><b>Anthropic:</b> $9B → $47B run-rate in roughly six months; OpenAI ~$25B ARR early '26.</li>
+        <li><b>Demand is not speculative:</b> tokens served grew ~68× in 15 months; agents passed human usage in Feb '26 and burn ~15× more per request.</li>
+        <li><b>The Lucent comparison has a hole:</b> NVIDIA's circular exposure is equity from a cash-rich balance sheet, not loans booked as revenue.</li>
+        <li><b>Precedent:</b> every prior wave looked unfundable until the revenue arrived; the fiber glut of 2001 eventually carried YouTube.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wild">
+    <div class="wcard"><b>Wildcard: geothermal</b>Fervo IPO'd May '26 ($2.2B raised); Cape Station's first 100 MW delivers Oct '26. The closest of these four to commercial reality.</div>
+    <div class="wcard"><b>Wildcard: fusion</b>Helion's Orion is under construction against a 2028 Microsoft PPA; CFS attempts net power with SPARC in Q1 '27. Important as a signal now; meaningful power arrives in the 2030s.</div>
+    <div class="wcard"><b>Wildcard: orbit</b>Starcloud trained the first LLM in space (Dec '25); a Blackwell unit launches Oct '26; Google's Suncatcher prototypes fly in '27. A possible contributor in the 2030s; it does not help this decade.</div>
+    <div class="wcard"><b>Wildcard: data, round two</b>Embodied and experience data for agents and robots is the next scarcity (~160K robot demos exist, against ~500T web tokens). This one limits what the models can do, and it will surface while the capital question is still open.</div>
+  </div>
+  <div class="verdict"><strong>How to watch it:</strong> three indicators matter more than the rest: AI revenue doubling-time against capex growth; credit spreads on datacenter debt; and depreciation schedules, where a quiet extension of useful life usually means pressure is building. If the capital question resolves, physics is next in line. Epoch's latency wall caps a single training run around 3×10³⁰ to 10³² FLOP, which starts to matter in the early-to-mid 2030s.</div>
+</section>
+
+<footer>
+  <p style="margin-bottom:12px; color:var(--muted);">Key sources (all claims dated; ⚠-flagged items in research excluded or labeled as claims):</p>
+  <div class="srcs">
+    <p>Capex &amp; capital: <a href="https://www.mckinsey.com/industries/technology-media-and-telecommunications/our-insights/the-cost-of-compute-a-7-trillion-dollar-race-to-scale-data-centers">McKinsey $6.7T</a>; Goldman $5.3T big-4 / $7.6T total (Jun '26); <a href="https://www.morganstanley.com/insights/podcasts/thoughts-on-the-market/ai-investing-credit-markets-andrew-sheets">Morgan Stanley $1.5T credit gap</a>; <a href="https://www.bain.com/about/media-center/press-releases/20252/$2-trillion-in-new-revenue-needed-to-fund-ais-scaling-trend---bain--companys-6th-annual-global-technology-report/">Bain $2T/yr</a></p>
+    <p>2026 warning signs: <a href="https://www.cnbc.com/2026/02/20/openai-resets-spend-expectations-targets-around-600-billion-by-2030.html">OpenAI $600B reset</a>; <a href="https://fortune.com/2026/06/29/bis-central-bank-warning-hyperscaler-data-center-1-trillion-gamble-recession/">BIS warning</a>; <a href="https://www.bloomberg.com/news/articles/2026-05-19/ai-data-center-borrowing-rapidly-climbs-wall-street-s-risk-list">Bloomberg $159B bonds</a>; <a href="https://www.cnbc.com/2025/10/21/meta-blue-owl-capital-partner-on-27-billion-ai-data-center-project-.html">Meta–Blue Owl</a>; <a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Equity-and-Debt-Financing-Plan-for-Calendar-Year-2026/default.aspx">Oracle raise</a></p>
+    <p>Revenue side: <a href="https://www.cnbc.com/2026/05/28/anthropic-open-ai-startup-value.html">Anthropic $47B run-rate</a>; <a href="https://openrouter.ai/state-of-ai">OpenRouter State of AI</a>; <a href="https://a16z.com/state-of-ai/">a16z token study</a></p>
+    <p>Power binding: <a href="https://insidelines.pjm.com/pjm-auction-procures-134479-mw-of-generation-resources/">PJM auctions</a>; <a href="https://www.utilitydive.com/news/ge-vernova-gas-turbine-investor/807662/">GEV backlog</a>; <a href="https://www.latitudemedia.com/news/ercots-large-load-queue-has-nearly-quadrupled-in-a-single-year/">ERCOT ~410 GW</a>; <a href="https://newsletter.semianalysis.com/p/us-grid-constraints-towards-40gw">SemiAnalysis grid deficit</a>; <a href="https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai">IEA 945 TWh</a>; <a href="https://www.epri.com/about/media-resources/press-release/trb5wwt7oemdbkaamxrccqkq2ktteae8">EPRI 9–17%</a></p>
+    <p>Bridge: <a href="https://aiweekly.co/alerts/semianalysis-40gw-of-behind-the-meter-us-datacenters-by-2028">BTM 40 GW</a>; <a href="https://www.mississippifreepress.org/mississippi-permit-board-grants-xais-request-for-41-southaven-gas-turbines-to-power-memphis-data-center/">xAI turbines</a>; <a href="https://fortune.com/2026/04/24/data-centers-ai-batteries-natural-gas-power/">batteries 24.3 GW</a>; <a href="https://blogs.nvidia.com/blog/gigawatt-ai-factories-ocp-vera-rubin/">800 VDC/Kyber</a>; <a href="https://fortune.com/2026/03/27/meta-hyperion-10-gas-power-plants-louisiana-entergy/">Hyperion gas</a></p>
+    <p>Resolution: <a href="https://www.businesswire.com/news/home/20260622876311/en/US-Department-of-Energy-to-Jumpstart-Nuclear-Supply-Chain-and-Accelerate-Deployment-of-Westinghouse-AP1000-reactors">DOE $17.5B AP1000s</a>; <a href="https://www.powermag.com/tva-inks-first-u-s-utility-ppa-for-gen-iv-nuclear-power-in-landmark-three-way-deal-with-google-kairos/">Kairos/Google/TVA</a>; <a href="https://www.world-nuclear-news.org/articles/crane-clean-energy-centre-on-line-for-ahead-of-schedule-restart">Crane '27</a>; <a href="https://www.ans.org/news/article-7501/nextera-and-google-ink-a-deal-to-restart-duane-arnold/">Duane Arnold/Google</a>; <a href="https://fervoenergy.com/fervo-energy-breaks-ground-on-the-worlds-largest-next-gen-geothermal-project/">Fervo</a>; <a href="https://www.spglobal.com/energy/en/news-research/latest-news/electric-power/073025-helion-energy-breaks-ground-on-fusion-power-plant-slated-to-be-online-in-2028">Helion Orion</a>; <a href="https://fortune.com/2026/01/07/fusion-power-commonwealth-sparc-nuclear-fusion-pilot-ai-siemens-nvidia/">CFS SPARC</a>; <a href="https://www.datacenterdynamics.com/en/news/starcloud-1-satellite-reaches-space-with-nvidia-h100-gpu-now-operating-in-orbit/">Starcloud</a>; <a href="https://blog.google/innovation-and-ai/technology/research/google-project-suncatcher/">Suncatcher</a></p>
+    <p>Frames: <a href="https://epoch.ai/blog/can-ai-scaling-continue-through-2030">Epoch: scaling through 2030</a> (2e29 FLOP; latency wall); <a href="https://epoch.ai/blog/power-demands-of-frontier-ai-training">Epoch: 4–16 GW runs</a>; <a href="https://storage.googleapis.com/deepmind-media/Era-of-Experience%20/The%20Era%20of%20Experience%20Paper.pdf">Silver &amp; Sutton, Era of Experience</a>; ⚠ depreciation figures (Burry $176B) are contested estimates, labeled as such.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var C = {sw:'#0B8A6E', arch:'#8A6D1C', si:'#B4551B', cap:'#BE3F38', pw:'#A11F35', ghost:'#5D6C88',
+           ink:'#1B2530', muted:'#4E5A70', faint:'#6B7689', line:'#E3E7EC', line2:'#C9D0DA', bg:'#FFFFFF'}; // mirror the CSS :root palette; keep in sync
+  var MONO='"Cascadia Code",Consolas,ui-monospace,monospace';
+  var SANS='system-ui,"Segoe UI",sans-serif';
+
+  function el(n,a,p){ var e=document.createElementNS('http://www.w3.org/2000/svg',n); for(var k in a)e.setAttribute(k,a[k]); if(p)p.appendChild(e); return e; }
+  function txt(p,x,y,s,a){ a=a||{}; a.x=x; a.y=y; var t=el('text',a,p); t.textContent=s; return t; }
+
+  var svg=document.getElementById('waves');
+  var W=1160,H=560;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  var X0=2011.5,X1=2033.5, base=470, TODAY=2026.51;
+  var x=function(yr){ return 40+(yr-X0)/(X1-X0)*(W-70); };
+
+  // vertical gradients give the fills depth without raising ink
+  var defs=el('defs',{},svg);
+  function grad(id,col,topA,botA){
+    var g=el('linearGradient',{id:id,x1:'0',y1:'0',x2:'0',y2:'1'},defs);
+    el('stop',{offset:'0%','stop-color':col,'stop-opacity':topA},g);
+    el('stop',{offset:'100%','stop-color':col,'stop-opacity':botA},g);
+  }
+
+  // year grid + axis
+  for(var yr=2012;yr<=2032;yr+=2){
+    el('line',{x1:x(yr),y1:70,x2:x(yr),y2:base,stroke:C.line,'stroke-width':0.7},svg);
+    txt(svg,x(yr),base+18,"'"+String(yr).slice(2),{fill:C.faint,'font-size':10,'font-family':MONO,'text-anchor':'middle'});
+  }
+  el('line',{x1:30,y1:base,x2:W-24,y2:base,stroke:C.line2,'stroke-width':1},svg);
+
+  // Perez brackets
+  function bracket(a,b,label,sub,col,dashed){
+    var xa=x(a),xb=x(b),yy=36;
+    el('path',{d:'M'+xa+' '+(yy+8)+' V'+yy+' H'+xb+' V'+(yy+8),fill:'none',stroke:col,'stroke-width':1.4,
+               'stroke-dasharray':dashed?'4 4':'none'},svg);
+    txt(svg,(xa+xb)/2,yy-11,label,{fill:col,'font-size':11.5,'font-family':MONO,'font-weight':700,'letter-spacing':'.1em','text-anchor':'middle'});
+    txt(svg,(xa+xb)/2,yy+22,sub,{fill:C.faint,'font-size':10.5,'font-family':SANS,'text-anchor':'middle'});
+  }
+  bracket(2012,2024.3,'FIXED IN CODE & SILICON','lags: months – 4 yr',C.sw,false);
+  bracket(2024.6,2030.3,'FIXED IN CONCRETE & GRID','lags: 3–6+ yr',C.pw,false);
+  bracket(2030.6,2033.3,'FIXED IN BALANCE SHEETS?','lag unknown',C.ghost,true);
+
+  // waves
+  var WAVES=[
+    {c:2015.5,w:2.4,h:130,col:C.si,   n:'1 · COMPUTE',        fix:'GPUs → Tensor Cores · HBM',      lag:'~2.5-yr lag'},
+    {c:2020.7,w:2.4,h:160,col:C.sw,   n:'2 · MEMORY & SCALE', fix:'ZeRO · FlashAttention · vLLM',   lag:'~10-mo lag'},
+    {c:2023.9,w:1.9,h:190,col:C.cap,  n:'3 · CHIP SUPPLY',    fix:'CoWoS ×10 · HBM fabs',           lag:'~3-yr lag'},
+    {c:2025.35,w:1.5,h:215,col:C.arch,n:'4 · DATA',           fix:'o1 · DeepSeek R1',               lag:'~4-mo lag', liftLabel:27},
+    {c:2028.4,w:2.9,h:250,col:C.pw,   n:'5 · POWER',          fix:'gas bridge → restarts → SMRs',   lag:'3–6+ yr lag', proj:true},
+    {c:2031.4,w:2.6,h:272,col:C.ghost,n:'6 · CAPITAL?',       fix:'revenue ×2/yr vs $725B/yr capex', lag:'onset 2027–28? · projected', proj:true, ghost:true, liftLabel:30}
+  ];
+  function waveY(wv,yr){ var t=(yr-wv.c)/wv.w; return base - wv.h*Math.exp(-t*t); }
+  WAVES.forEach(function(wv,i){
+    grad('wgrad'+i, wv.col, wv.ghost?0.07:(wv.proj?0.13:0.18), 0.02);
+    var d='M'+x(wv.c-2.6*wv.w)+' '+base;
+    for(var t=-2.6;t<=2.6;t+=0.08){
+      d+=' L'+x(wv.c+t*wv.w)+' '+(base-wv.h*Math.exp(-t*t));
+    }
+    d+=' L'+x(wv.c+2.6*wv.w)+' '+base+' Z';
+    el('path',{d:d,fill:'url(#wgrad'+i+')',stroke:wv.col,'stroke-width':2,
+               'stroke-dasharray':wv.proj?'5 4':'none','stroke-opacity':wv.ghost?0.75:1},svg);
+    var lift=wv.liftLabel||0;
+    var lx=x(wv.c), ly=base-wv.h-lift;
+    txt(svg,lx,ly-40,wv.n,{fill:wv.col,'font-size':12.5,'font-family':MONO,'font-weight':700,'letter-spacing':'.1em','text-anchor':'middle'});
+    txt(svg,lx,ly-26,wv.fix,{fill:C.muted,'font-size':10.5,'font-family':SANS,'text-anchor':'middle'});
+    txt(svg,lx,ly-12,wv.lag,{fill:C.faint,'font-size':10,'font-family':MONO,'text-anchor':'middle'});
+  });
+
+  // envelope through crests (unlabeled; the caption carries it)
+  var crest=WAVES.map(function(wv){ return [x(wv.c), base-wv.h-4]; });
+  var d='M'+(crest[0][0]-90)+' '+(crest[0][1]+42);
+  crest.forEach(function(p){ d+=' L'+p[0]+' '+p[1]; });
+  el('path',{d:d,fill:'none',stroke:C.ink,'stroke-width':1.2,'stroke-dasharray':'2 5','stroke-opacity':0.5},svg);
+
+  // events: dots on curves + short labels, hover detail in <title>
+  function evt(wv,yr,label,lx,ly,anchor,open,detail){
+    var yy=waveY(wv,yr);
+    var g=el('g',{cursor:'default'},svg);
+    el('circle',{cx:x(yr),cy:yy,r:9,fill:'transparent'},g); // generous hover target
+    el('circle',{cx:x(yr),cy:yy,r:4, fill:open?'none':wv.col, stroke:open?wv.col:C.bg,'stroke-width':open?1.6:2},g);
+    var ti=el('title',{},g); ti.textContent=detail||label;
+    txt(svg,lx,ly,label,{fill:C.muted,'font-size':10.5,'font-family':SANS,'text-anchor':anchor||'middle'});
+  }
+  var w1=WAVES[0],w2=WAVES[1],w3=WAVES[2],w4=WAVES[3],w5=WAVES[4];
+  evt(w1,2012.75,"AlexNet '12", x(2012.75),416,'middle',false,
+    'Sep 2012: AlexNet wins ImageNet by 10.9 points on two consumer GTX 580s; deep learning moves to GPUs for good.');
+  evt(w1,2016.3, "DGX-1 → OpenAI '16", x(2016.3)+9,352,'start',false,
+    'Aug 2016: Jensen Huang hand-delivers the first DGX-1 to OpenAI. AI supercomputers become a product category.');
+  // NOTE: any edit to an evt() detail string must be mirrored in the HTML Event Index list above
+  evt(w1,2017.4, "Tensor Cores '17", x(2017.4)+9,399,'start',false,
+    'May 2017: Volta V100 ships Tensor Cores, dedicated matrix hardware: 120 TFLOPS FP16 vs 15 FP32.');
+  evt(w2,2019.8, "ZeRO · Megatron '19", x(2019.8)-9,320,'end',false,
+    'Sep–Oct 2019: ZeRO and Megatron shard models across GPUs; the single-chip memory ceiling breaks.');
+  evt(w2,2022.4, "FlashAttention '22", x(2022.4)+9,371,'start',false,
+    'May 2022: IO-aware attention, 2–4× faster on 5–20% of the memory. Context windows start climbing.');
+  evt(w3,2022.92,"ChatGPT '22", x(2022.92)-9,322,'end',false,
+    'Nov 30, 2022: ChatGPT reaches 1M users in 5 days and ~100M in two months. Demand immediately outruns chip supply.');
+  evt(w3,2023.41,"NVDA $1T '23", x(2023.41)-9,306,'end',false,
+    'May 30, 2023: NVIDIA joins the $1T club mid-shortage; H100 lead times run 36–52 weeks. The bottleneck is CoWoS packaging + HBM.');
+  evt(w4,2024.7, "o1 '24", x(2024.7)-9,282,'end',false,
+    'Sep 12, 2024: o1-preview opens the test-time-compute era. Models improve by spending more compute at inference.');
+  evt(w4,2025.06,"DeepSeek −$589B '25", x(2025.06)+13,254,'start',false,
+    'Jan 20–27, 2025: DeepSeek-R1 lands; NVIDIA sheds $589B in a day, the largest single-company loss ever, and capex guidance keeps rising.');
+  evt(w5,2024.72,"TMI PPA '24", x(2024.72),444,'middle',false,
+    'Sep 20, 2024: Microsoft signs 20 years of Three Mile Island (835 MW), the first clear sign that power would bind next.');
+  evt(w5,2025.9, "turbines sold out '25", x(2025.9)-9,340,'end',false,
+    '2025–26: GE Vernova backlog passes 110 GW, sold out through 2029; PJM capacity prices hit the FERC cap three auctions running.');
+  evt(w5,2030.2, "AP1000s · SMRs '30+", x(2030.2)+10,298,'start',true,
+    'Projected: DOE-backed AP1000s (Jun 2026, $17.5B), Kairos Hermes 2 ~2030, X-energy early-2030s. Durable firm supply arrives.');
+  // ghost tremors note (inside ghost area)
+  txt(svg,x(2031.4),240,"already visible in '26:",{fill:C.faint,'font-size':10.5,'font-family':SANS,'text-anchor':'middle','font-style':'italic'});
+  txt(svg,x(2031.4),253,"OpenAI $600B reset · BIS warning",{fill:C.faint,'font-size':10.5,'font-family':SANS,'text-anchor':'middle','font-style':'italic'});
+
+  // handoff note
+  txt(svg,x(2018.2),base-14,'each wave saturates as the next rises →',{fill:C.faint,'font-size':10.5,'font-family':SANS,'font-style':'italic','text-anchor':'middle'});
+
+  // today line
+  el('line',{x1:x(TODAY),y1:66,x2:x(TODAY),y2:base,stroke:C.ink,'stroke-width':1,'stroke-dasharray':'3 4','stroke-opacity':0.55},svg);
+  el('circle',{cx:x(TODAY),cy:66,r:3,fill:C.ink,'fill-opacity':0.85},svg);
+  txt(svg,x(TODAY)-6,78,'actual ←',{fill:C.ink,'font-size':9.5,'font-family':MONO,'text-anchor':'end','font-weight':600});
+  txt(svg,x(TODAY)+6,78,'→ projected',{fill:C.faint,'font-size':9.5,'font-family':MONO});
+  txt(svg,x(TODAY),base+18,'today',{fill:C.ink,'font-size':10,'font-family':MONO,'text-anchor':'middle','font-weight':600});
+
+  // power-wave phase brackets under axis
+  function phase(a,b,label,alpha,ly){
+    var xa=x(a),xb=x(b),yy=506;
+    el('line',{x1:xa,y1:yy,x2:xb,y2:yy,stroke:C.pw,'stroke-width':2,'stroke-opacity':alpha},svg);
+    el('line',{x1:xa,y1:yy-4,x2:xa,y2:yy+4,stroke:C.pw,'stroke-width':1.4,'stroke-opacity':alpha},svg);
+    el('line',{x1:xb,y1:yy-4,x2:xb,y2:yy+4,stroke:C.pw,'stroke-width':1.4,'stroke-opacity':alpha},svg);
+    // labels stay at full opacity; hierarchy is carried by the line, not by dimming text
+    txt(svg,(xa+xb)/2,ly,label,{fill:C.pw,'font-size':9.5,'font-family':MONO,'text-anchor':'middle','letter-spacing':'.08em'});
+  }
+  phase(2024.6,2026.6,'BINDING',0.9,522);
+  phase(2026.7,2029.2,'BRIDGE: BTM GAS · RESTARTS · 800VDC',0.7,538);
+  phase(2029.3,2033.2,'NEW FIRM SUPPLY: AP1000 · SMR · FUSION · GEO',0.55,522);
+})();
+</script>
